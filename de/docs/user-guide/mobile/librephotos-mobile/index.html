@@ -10,7 +10,7 @@
 
 
 <script>!function(e,t){try{const a=window.localStorage,r=e({...t,path:window.location.pathname,search:window.location.search,hash:window.location.hash,languages:navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||""],stored:a.getItem(t.storageKey),userAgent:navigator.userAgent,webdriver:!0===navigator.webdriver});if(r.store&&a.setItem(t.storageKey,r.store),r.replace&&window.history.replaceState(window.history.state,"",r.replace),r.redirect){const e=document.documentElement;e.style.visibility="hidden",window.setTimeout(()=>{e.style.visibility=""},t.revealAfterMs),window.location.replace(r.redirect)}}catch{return}}(function(e){const t=new URLSearchParams(e.search);if(t.get(e.choiceParam)===e.choiceValue){t.delete(e.choiceParam);const a=t.toString();return{store:e.locale,replace:`${e.path}${a?`?${a}`:""}${e.hash}`}}if(e.locale!==e.defaultLocale||!e.path.startsWith(e.baseUrl))return{};const a=e.path.slice(e.baseUrl.length),r=e=>a===e||a.startsWith(`${e}/`);if(e.locales.some(r)||e.englishOnly.some(r))return{};if(e.webdriver||/bot|crawl|spider|slurp|archiver|facebookexternalhit|embedly|lighthouse|headless|prerender/i.test(e.userAgent))return{};const o=t=>`${e.baseUrl}${t}/${a}${e.search}${e.hash}`;if(e.stored)return e.stored!==e.defaultLocale&&e.locales.includes(e.stored)?{redirect:o(e.stored)}:{};const s=e.languages.map(e=>e.toLowerCase().split("-")[0]).find(t=>e.locales.includes(t));return s&&s!==e.defaultLocale?{store:s,redirect:o(s)}:{}},{locale:"de",defaultLocale:"en",locales:["en","de"],baseUrl:"/de/",englishOnly:["docs/development"],storageKey:"librephotos-docs-locale",choiceParam:"locale",choiceValue:"chosen",revealAfterMs:3e3})</script><link rel="stylesheet" href="/de/assets/css/styles.7486551b.css">
-<script src="/de/assets/js/runtime~main.cc142c19.js" defer="defer"></script>
+<script src="/de/assets/js/runtime~main.9bac5431.js" defer="defer"></script>
 <script src="/de/assets/js/main.9d1b07e6.js" defer="defer"></script>
 </head>
 <body>
@@ -63,7 +63,17 @@ Protokoll ist optional.</li>
 <li class="">Warte, bis die Verbindungsprüfung gelingt.</li>
 <li class="">Melde dich mit deinem LibrePhotos-<strong>Benutzernamen und Passwort</strong> an.</li>
 </ol>
-<p><a class="since_Hom5" data-since="1.8.0" data-released="true" href="/de/blog/1-8-0">Neu in 1.8.0</a> <strong>Change password</strong> (Passwort ändern) in den Einstellungen der App fragt zuerst nach deinem aktuellen Passwort, dann nach dem neuen, und meldet die App mit dem neuen Passwort neu an. Die App wartet mit allem anderen, bis sie das getan hat, höchstens eine Minute lang. Deine anderen Geräte und Browser werden abgemeldet. Schlägt die erneute Anmeldung fehl, sagt die App, dass sich das Passwort geändert hat, und bittet dich, dich anzumelden. Wenn du dich abmeldest, während die Änderung noch läuft, bist du endgültig abgemeldet: Die App meldet sich danach nicht selbst wieder an.</p>
+<p><span class="since_Hom5" data-since="1.9.0" data-released="false">Noch nicht erschienen (kommt nach 1.8.0)</span> Nach der ersten Anmeldung steht im Feld <strong>Server URL</strong> die
+Adresse, die die App zuletzt benutzt hat, auch nach einer Abmeldung. Der Augen-Knopf
+neben dem Passwort zeigt, was du eingetippt hast, und verbirgt es wieder.</p>
+<p><span class="since_Hom5" data-since="1.9.0" data-released="false">Noch nicht erschienen (kommt nach 1.8.0)</span> Bietet dein Server <a class="" href="/de/docs/user-guide/settings/single-sign-on#mobile-app">Single Sign-on</a> an,
+erscheinen seine Schaltflächen unter <strong>Sign in</strong> (Anmelden), sobald die Adresse des Servers eingegeben ist.
+Eine Schaltfläche öffnet deinen Identitätsanbieter in einem Browser in der App. Nachdem du dich dort
+angemeldet hast, schließt sich der Browser und die App ist angemeldet. Lehnt der Anbieter oder der Server
+ab, sagt die App warum, mit denselben Meldungen wie im Web. Wurde der Browser geschlossen, bevor die
+Anmeldung fertig war, zeigt die App ihre eigene Adresse: Hat der Browser einen Fehler gezeigt, muss dein
+Administrator diese Adresse erst erlauben.</p>
+<p><span class="since_Hom5" data-since="1.9.0" data-released="false">Noch nicht erschienen (kommt nach 1.8.0)</span> <strong>Change password</strong> (Passwort ändern) in der Karte <strong>Account</strong> (Konto) in den Einstellungen der App fragt zuerst nach deinem aktuellen Passwort, dann nach dem neuen, und meldet die App mit dem neuen Passwort neu an. Die App wartet mit allem anderen, bis sie das getan hat, höchstens eine Minute lang. Deine anderen Geräte und Browser werden abgemeldet. Schlägt die erneute Anmeldung fehl, sagt die App, dass sich das Passwort geändert hat, und bittet dich, dich anzumelden. Wenn du dich abmeldest, während die Änderung noch läuft, bist du endgültig abgemeldet: Die App meldet sich danach nicht selbst wieder an.</p>
 <p>Deine Anmeldung wird sicher auf dem Gerät gespeichert. Nach der ersten Anmeldung
 beginnt die App, im Hintergrund eine Kopie deiner Bibliothek herunterzuladen (siehe
 <a href="#offline-mode" class="">Offline-Modus</a>).</p>
@@ -246,6 +256,84 @@ angeschlossen ist oder ihre Dateien nicht erkannt werden. Verliert sie den
 Auftrag aus den Augen, sagt sie das. Danach synchronisiert
 sie, und die gelöschten Fotos verschwinden vom Handy. Verlässt du die Ansicht
 vorher, verschwinden sie mit der nächsten Synchronisierung.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="people-and-faces">Personen und Gesichter<a href="#people-and-faces" class="hash-link" aria-label="Direkter Link zur Personen und Gesichter" title="Direkter Link zur Personen und Gesichter" translate="no">​</a></h2>
+<p><span class="since_Hom5" data-since="1.9.0" data-released="false">Noch nicht erschienen (kommt nach 1.8.0)</span> Die Seite <strong>People</strong> (Personen) zeigt alle Personen, die die
+App kennt, die mit den meisten Gesichtern zuerst. Die Sortier-Schaltfläche
+ordnet sie nach Name oder nach Anzahl der Gesichter. Halte eine Person gedrückt,
+um sie umzubenennen, mit einer anderen Person zusammenzuführen oder zu löschen;
+Zusammenführen und Löschen brauchen eine Verbindung. Die Gesichter-Schaltfläche
+neben der Sortier-Schaltfläche öffnet die Gesichtszuordnung und zeigt, wie viele
+vorgeschlagene Gesichter auf eine Prüfung warten.</p>
+<p>Die Seite einer Person zeigt unter der Anzahl der Fotos das Geburtsdatum und das
+Alter. Tippe auf die Zeile oder auf <strong>Add birth date</strong> (Geburtsdatum hinzufügen) im Menü der
+Person, um es festzulegen; im Menü lässt es sich auch ändern oder entfernen.
+<strong>Review faces</strong> (Gesichter prüfen) im selben Menü öffnet die Gesichter dieser Person im Tab
+<strong>Named</strong> (Benannt).</p>
+<p>Benennst du eine Person so wie eine andere deiner Personen, lehnt der Server die
+Umbenennung ab. Die App sagt, dass der Name schon vergeben ist, und zeigt wieder
+den alten Namen; führe die beiden Personen stattdessen zusammen.</p>
+<p><span class="since_Hom5" data-since="1.9.0" data-released="false">Noch nicht erschienen (kommt nach 1.8.0)</span> <a class="" href="/de/docs/user-guide/albums#groups-of-people">Gruppen von Personen</a>
+sind dieselben wie im Web. Sobald du eine hast, zeigt die Seite <strong>People</strong> über
+den Personen eine Zeile: <strong>All</strong> (Alle) und einen Eintrag für jede Gruppe, jeweils
+mit der Anzahl ihrer Personen. Tippe auf einen, um nur dessen Personen zu zeigen.
+Die Personen-Schaltfläche in der Kopfzeile öffnet <strong>Manage groups</strong> (Gruppen
+verwalten): Dort legst du eine neue Gruppe an und benennst eine um oder löschst
+sie, wenn du auf sie tippst. Löschen fragt vorher nach und behält die Personen
+der Gruppe. Halte eine Person gedrückt oder öffne <strong>⋯</strong> auf ihrer Seite und
+wähle <strong>Groups…</strong> (Gruppen), um die Gruppen anzuhaken, in denen sie ist: Jeder
+Haken wird sofort gespeichert, und <strong>New group</strong> (Neue Gruppe) legt eine Gruppe
+mit dieser Person an.</p>
+<p><span class="since_Hom5" data-since="1.9.0" data-released="false">Noch nicht erschienen (kommt nach 1.8.0)</span> <strong>Share…</strong> (Teilen) im Menü <strong>⋯</strong> einer Person
+<a class="" href="/de/docs/user-guide/sharing#sharing-a-person">teilt die Person</a> mit anderen Benutzern deines
+Servers, wie im Web. Tippe auf einen Benutzer, um die Person mit ihm zu teilen,
+und noch einmal, um das Teilen zu beenden. <strong>Where the photos were taken</strong> (Wo
+die Fotos aufgenommen wurden) und <strong>Names of the other people on these photos</strong>
+(Namen der anderen Personen auf diesen Fotos) zeigen ihnen mehr. Warten Fotos,
+die du nach dem Teilen benannt hast, auf deine Prüfung, sagt die Seite der
+Person, wie viele; <strong>Review</strong> (Prüfen) zeigt sie, jedes angehakt, und <strong>Share</strong>
+teilt die angehakten. Ein nicht angehaktes Foto bleibt für immer zurück.</p>
+<p><span class="since_Hom5" data-since="1.9.0" data-released="false">Noch nicht erschienen (kommt nach 1.8.0)</span> Personen, die andere mit dir geteilt haben, stehen
+unter <strong>Shared with you</strong> (Mit dir geteilt) in der Zeile der Seite <strong>People</strong>,
+mit dem Namen dessen, dem die Person gehört. Tippe auf eine, um die mit dir
+geteilten Fotos zu sehen, die sie zeigen.</p>
+<p>Gruppen und Teilen brauchen eine Verbindung: Offline erscheint die Zeile erst,
+wenn die App die Gruppen einmal geladen hat, und Änderungen sagen <em>Needs a
+connection</em> (Braucht eine Verbindung).</p>
+<p>Die Gesichtszuordnung hat vier Tabs:</p>
+<ul>
+<li class=""><strong>Suggested</strong> (Vorgeschlagen): Gesichter, die der Server einer Person zuordnet. Wähle oben
+eine Person und bestätige oder verwirf jedes Gesicht.</li>
+<li class=""><strong>Unknown</strong> (Unbekannt): Gesichter ohne Person. Wähle welche aus und vergib einen Namen.</li>
+<li class=""><strong>Named</strong> (Benannt): die Gesichter jeder benannten Person. Schicke ein falsches
+Gesicht zurück zu den unbekannten Gesichtern, gib es jemand anderem oder
+lösche es.</li>
+<li class=""><strong>Deleted</strong> (Gelöscht): gelöschte Gesichter. Wähle sie aus und tippe auf
+<strong>Restore</strong> (Wiederherstellen), um sie ihrer Person zurückzugeben.</li>
+</ul>
+<p>Tippe auf Gesichter, um mehrere auszuwählen. <strong>Review one by one</strong> (einzeln prüfen) zeigt ein
+Gesicht nach dem anderen mit großen Schaltflächen, und du kannst das Gesicht
+stattdessen wischen:</p>
+<ul>
+<li class=""><strong>Suggested</strong> (Vorgeschlagen), für eine benannte Person: <strong>Confirm</strong>
+(Bestätigen) oder <strong>Not</strong> <em>Name</em> (Nicht <em>Name</em>). Wische nach rechts zum
+Bestätigen, nach links für <strong>Not</strong> <em>Name</em>.</li>
+<li class=""><strong>Suggested</strong>, für eine unbenannte Gruppe von Gesichtern: Es gibt kein
+<strong>Confirm</strong>, nur <strong>Name…</strong> (Benennen) oder <strong>Move to Unknown</strong> (Zu Unbekannt
+verschieben). Wische nach links, um das Gesicht zu Unknown zu verschieben,
+nach rechts, um es zu überspringen.</li>
+<li class=""><strong>Unknown</strong> (Unbekannt): <strong>Name…</strong> oder <strong>Skip</strong> (Überspringen). Beide
+Richtungen überspringen.</li>
+<li class=""><strong>Named</strong> (Benannt): <strong>Not</strong> <em>Name</em> oder <strong>Name…</strong>. Wische nach links für
+<strong>Not</strong> <em>Name</em>, nach rechts zum Überspringen.</li>
+<li class=""><strong>Deleted</strong> (Gelöscht): <strong>Restore</strong> (Wiederherstellen). Wische nach rechts zum
+Wiederherstellen, nach links zum Überspringen.</li>
+</ul>
+<p><strong>Undo</strong> (Rückgängig) nimmt deine letzte Antwort zurück, die die Person eines
+Gesichts geändert hat: <strong>Confirm</strong>, <strong>Not</strong> <em>Name</em>, <strong>Move to Unknown</strong> oder
+einen neuen Namen.</p>
+<p>Im Fotobetrachter kann der Abschnitt <strong>People</strong> (Personen) des Infoblatts ein Gesicht
+auch einer anderen Person geben (<strong>Change person</strong>) oder vom Foto nehmen
+(<strong>Remove face</strong>). Beides braucht eine Verbindung.</p>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="backup-setup">Sicherung einrichten<a href="#backup-setup" class="hash-link" aria-label="Direkter Link zur Sicherung einrichten" title="Direkter Link zur Sicherung einrichten" translate="no">​</a></h2>
 <p>Die App kann neue Fotos und Videos aus der Kamerarolle deines Handys auf deinen
 LibrePhotos-Server sichern.</p>
@@ -382,6 +470,59 @@ laufende Teil noch fertig werden, und der nächste Teil geht hinaus, wenn die Ap
 Lehnt der Proxy schon einen Teil als zu groß ab (HTTP 413), versucht die App dieses Foto nicht
 weiter, und der Tab Backup sagt das. Erhöhe die Grenze des Proxys (<code>client_max_body_size</code> in nginx),
 zum Beispiel auf <code>2m</code>, und tippe dann auf <strong>Retry failed</strong>.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="account-and-library">Konto und Bibliothek<a href="#account-and-library" class="hash-link" aria-label="Direkter Link zur Konto und Bibliothek" title="Direkter Link zur Konto und Bibliothek" translate="no">​</a></h2>
+<p><span class="since_Hom5" data-since="1.9.0" data-released="false">Noch nicht erschienen (kommt nach 1.8.0)</span> Tippe oben auf dem Bildschirm <strong>Account</strong> (Konto) auf deinen
+Namen, um dein Profil zu bearbeiten: Vorname, Nachname, E-Mail-Adresse und <strong>Public
+sharing</strong> (Öffentliches Teilen). Wenn du die E-Mail-Adresse änderst, fragt die App
+zuerst nach deinem aktuellen Passwort. <strong>Choose from a face</strong> (Aus einem Gesicht
+wählen) zeigt die Personen mit einem Gesicht, und <strong>Upload</strong> (Hochladen) macht das
+gewählte Gesicht zu deinem Profilbild. Diese Änderungen brauchen eine Verbindung.</p>
+<p><span class="since_Hom5" data-since="1.9.0" data-released="false">Noch nicht erschienen (kommt nach 1.8.0)</span> In den <strong>Settings</strong> (Einstellungen) stehen auch die
+Einstellungen, die die Web-App für dein Konto speichert: wie du deine besten Fotos
+markierst (Favoriten oder Sterne), wie viele Dinge LibrePhotos in einem Foto
+benennt, wie viele Fotos eine Suche zeigt, die nur so aussehen wie das Gesuchte,
+ob die Leute, mit denen du teilst, die Namen der Personen auf deinen Fotos sehen,
+und ob nach einem Update die Neuerungen der neuen Version erscheinen. Jede davon
+wird auf dem Server gespeichert, sobald du sie wählst. Die Liste <strong>Language</strong>
+(Sprache) zeigt nur die Sprachen, für die die App eine Übersetzung hat, also
+vorerst Englisch. Hast du in einer früheren Version eine andere Sprache gewählt,
+wechselt die App zurück zu Englisch.</p>
+<p><span class="since_Hom5" data-since="1.9.0" data-released="false">Noch nicht erschienen (kommt nach 1.8.0)</span> <strong>Library</strong> (Bibliothek) auf dem Konto-Bildschirm gibt es
+für alle, nicht nur für Admins. Dort siehst du:</p>
+<ul>
+<li class="">die Zahlen, die auch die Seite Bibliothek der Web-App zeigt (Fotos und Tage,
+Personen und Gesichter, Ereignisse und Orte), dazu die Fotos, deren Dateien
+fehlen, mit einem Knopf <strong>Remove</strong> (Entfernen), der vor dem Löschen nachfragt;</li>
+<li class=""><strong>Scan</strong> und <strong>Full rescan</strong> (Alles neu einlesen), mit dem Fortschritt des Scans,
+den du gestartet hast;</li>
+<li class="">den <strong>Processing status</strong> (Verarbeitungsstand): was jede Stufe (Vorschaubilder,
+Dinge, Suche, Orte, Gesichter, Text, Bildbeschreibungen) noch zu tun hat, mit
+<strong>Run now</strong> (Jetzt ausführen), den Fehlern des letzten Laufs und <strong>Try again</strong>
+(Erneut versuchen) für Gesichtsbereiche ohne passendes Gesicht. Ist jede Stufe
+fertig, ist die Karte eine Zeile mit <strong>Show details</strong> (Details zeigen);</li>
+<li class="">die Aktionen der Bibliothek: Ereignisse erzeugen, Titel der Ereignisse neu
+erzeugen, weitere Fotos der benannten Personen finden und Gesichter neu suchen;</li>
+<li class="">deine Aufträge, mit <strong>Cancel job</strong> (Auftrag abbrechen) für einen laufenden
+Auftrag und <strong>Remove entry</strong> (Eintrag entfernen) für jeden Auftrag außer dem
+Scan, auf dem der nächste Scan aufbaut. Admins können auf die Aufträge aller
+umschalten. Wartende Aufträge stehen oben; jeder Auftrag zeigt, wann er
+gestartet ist, oder, solange er wartet, wann er eingereiht wurde, wie die
+Auftragsliste der Web-App.</li>
+</ul>
+<p>Läuft ein Auftrag, zeigt ihn der Bildschirm oben mit seinem Fortschritt, wie der
+Fortschrittsring um das Profilbild in der Web-App. Ein Auftrag, der noch nicht
+gestartet ist, steht als <strong>Waiting to start</strong> (Wartet auf den Start) oben und in
+der Verarbeitungsstufe, zu der er gehört. Solange ein Auftrag läuft oder wartet
+oder das Handy offline ist, sind die Knöpfe, die einen Auftrag starten, aus, und
+oben auf dem Bildschirm steht, warum. Ohne Fotoordner wartet das Einlesen darauf,
+dass ein Admin einen festlegt. Erreicht eine Karte den Server nicht, obwohl das
+Handy online ist, steht dort <strong>Couldn&#x27;t load this.</strong> (Konnte nicht geladen werden)
+mit <strong>Retry</strong> (Erneut versuchen); offline bittet sie dich, dich zu verbinden.</p>
+<p><span class="since_Hom5" data-since="1.9.0" data-released="false">Noch nicht erschienen (kommt nach 1.8.0)</span> Nachdem der Server aktualisiert wurde, zeigt die App einmal,
+was in den Versionen seit deinem letzten Blick neu ist, wie die Web-App. <strong>What&#x27;s
+new</strong> (Neuigkeiten) auf dem Konto-Bildschirm zeigt sie jederzeit. Die Hinweise
+beschreiben die ganze Version, daher sind manche Schritte für die Web-App gedacht.
+Abschalten kannst du das mit <strong>Show what&#x27;s new after updates</strong> in den Einstellungen.</p>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="sync-status-and-repair">Synchronisierungsstatus und Reparatur<a href="#sync-status-and-repair" class="hash-link" aria-label="Direkter Link zur Synchronisierungsstatus und Reparatur" title="Direkter Link zur Synchronisierungsstatus und Reparatur" translate="no">​</a></h2>
 <p>Öffne <strong>Sync status</strong> (aus den Einstellungen), um zu sehen, was die App tut:</p>
 <ul>
@@ -432,6 +573,60 @@ damit zusammen oder löscht es (seine Fotos bleiben); langes Drücken auf ein Ta
 in der Tags-Liste öffnet dasselbe Menü. In Things, Places und Tags wählst du mit
 langem Drücken auf ein Foto Fotos aus, wie in der Zeitleiste. All das braucht
 eine Verbindung.</p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="collections">Sammlungen<a href="#collections" class="hash-link" aria-label="Direkter Link zur Sammlungen" title="Direkter Link zur Sammlungen" translate="no">​</a></h3>
+<p><span class="since_Hom5" data-since="1.9.0" data-released="false">Noch nicht erschienen (kommt nach 1.8.0)</span> <a class="" href="/de/docs/user-guide/albums#grouping-albums-into-collections">Sammlungen</a>
+sind deine eigenen Gruppen von Alben, dieselben wie im Web. Sie sind nicht der
+Tab <strong>Collections</strong> unten in der App. Sobald du eine hast, zeigt <strong>My Albums</strong>
+über den Alben eine Zeile: <strong>All</strong> (Alle), einen Eintrag für jede Sammlung und
+<strong>Not in a collection</strong> (In keiner Sammlung), jeweils mit der Zahl ihrer Alben.
+Tippe auf einen, um nur seine Alben zu zeigen. Der Ordnerknopf in der Kopfzeile
+öffnet <strong>Manage collections</strong> (Sammlungen verwalten). Dort legst du eine neue
+Sammlung an, und wenn du auf eine tippst, benennst du sie um oder löschst sie.
+Beim Löschen fragt die App nach, und die Alben der Sammlung bleiben. Bei einem
+deiner Alben listet <strong>⋯</strong> → <strong>Collections…</strong> (Sammlungen…) deine Sammlungen und
+hakt die ab, in denen das Album liegt: Tippe auf eine Sammlung, um das Album
+hineinzulegen oder herauszunehmen. Die Änderung wird sofort gespeichert, und
+<strong>New collection</strong> (Neue Sammlung) legt eine an und legt das Album hinein. Ein
+Album, das jemand anderes mit dir geteilt hat, hat kein <strong>Collections…</strong>.
+Sammlungen brauchen eine Verbindung: Offline erscheint die Zeile erst, wenn die
+App sie einmal geladen hat, und eine Änderung zeigt <em>Needs a connection</em>.</p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="comments-and-likes">Kommentare und Likes<a href="#comments-and-likes" class="hash-link" aria-label="Direkter Link zur Kommentare und Likes" title="Direkter Link zur Kommentare und Likes" translate="no">​</a></h3>
+<p><span class="since_Hom5" data-since="1.9.0" data-released="false">Noch nicht erschienen (kommt nach 1.8.0)</span> Ein Foto, das du aus einem deiner Alben oder aus
+einem mit dir geteilten Album öffnest, zeigt am Ende seiner Details
+<strong>Comments</strong> (Kommentare), denselben Verlauf wie im Web (siehe
+<a class="" href="/de/docs/user-guide/sharing#comments-and-likes">Kommentare und Likes</a>). Das Herz neben dem
+Titel gibt dem Foto ein Like oder nimmt es zurück, mit der Zahl und den Namen
+derer, die es mögen. Darunter stehen die Kommentare, mit wer sie wann
+geschrieben hat, und ein Feld für einen eigenen; <strong>Send</strong> (Senden) schickt ihn
+ab. Das <strong>⋯</strong> an einem Kommentar bietet <strong>Edit</strong> (Bearbeiten) bei deinen eigenen
+Kommentaren und <strong>Delete</strong> (Löschen) bei deinen eigenen oder bei jedem Kommentar
+in einem Album, das dir gehört. Vor dem Löschen fragt die App nach. Hat der
+Eigentümer des Albums Kommentare ausgeschaltet, sagen die Details das und bieten
+weder Feld noch Herz. Der Verlauf gehört zum Foto in diesem Album: Ein Foto, zu
+dem du wischst und das nicht im Album liegt, zeigt keinen. Kommentare und Likes
+brauchen eine Verbindung; offline sagt der Abschnitt das.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="places-map-and-your-places">Ortskarte und deine Orte<a href="#places-map-and-your-places" class="hash-link" aria-label="Direkter Link zur Ortskarte und deine Orte" title="Direkter Link zur Ortskarte und deine Orte" translate="no">​</a></h2>
+<p><span class="since_Hom5" data-since="1.9.0" data-released="false">Noch nicht erschienen (kommt nach 1.8.0)</span> Die Liste <strong>Places</strong> beginnt mit einer Karte <strong>Map</strong>.
+Die Karte zeigt Kacheln von OpenStreetMap mit deinen Fotos darauf: Fotos nah
+beieinander stehen zusammen unter einem Vorschaubild mit ihrer Anzahl. Ziehe,
+um die Karte zu verschieben, und zoome mit zwei Fingern oder mit <strong>+</strong> und
+<strong>−</strong>. Ein Tippen auf eine Gruppe zoomt hinein, bis sie zerfällt; ein Tippen
+auf ein einzelnes Foto öffnet es, und eine Gruppe, die auch beim nächsten Zoom
+zusammenbleibt, listet ihre Fotos unten auf der Karte. Die Fotos kommen aus der
+Kopie deiner Bibliothek auf dem Telefon und erscheinen deshalb auch offline;
+Kartenkacheln, die du noch nie angesehen hast, bleiben leer, bis das Telefon
+wieder online ist.</p>
+<p>Unter der Kartenkarte listet <strong>Your places</strong> die Orte, die du auf der
+<a class="" href="/de/docs/user-guide/places#your-places">Seite Orte</a> gezeichnet hast, mit ihrer Fotoanzahl.
+Tippe auf einen, um seine Fotos zu sehen (langes Drücken auf ein Foto wählt
+Fotos aus); sein <strong>⋯</strong> benennt den Ort um oder löscht ihn (seine Fotos
+bleiben), und die Kartentaste zeigt ihn auf der Karte. Um einen Ort
+hinzuzufügen, drücke lange auf die Stelle auf der Karte, wähle mit <strong>+</strong> und
+<strong>−</strong> einen Radius, gib ihm einen Namen und tippe auf <strong>Save place</strong>; das Feld
+zeigt, wie viele deiner Fotos darin liegen. Deine Orte erscheinen auf der Karte
+als blaue Kreise, und ein Tippen öffnet sie. Deine Orte, das Hinzufügen,
+Umbenennen und Löschen brauchen eine Verbindung. Kreis und Symbol eines Ortes
+bearbeitet das Telefon noch nicht: das geht im Web.</p>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="memories-and-rewind">Erinnerungen und Rückblick<a href="#memories-and-rewind" class="hash-link" aria-label="Direkter Link zur Erinnerungen und Rückblick" title="Direkter Link zur Erinnerungen und Rückblick" translate="no">​</a></h2>
 <p><a class="since_Hom5" data-since="1.8.0" data-released="true" href="/de/blog/1-8-0">Neu in 1.8.0</a> Über der Zeitleiste <strong>Photos</strong> zeigt <strong>Memories</strong> (Erinnerungen) dieselben
 Erinnerungen wie die Web-App: eine Story-Karte für jedes frühere Jahr mit Fotos von
@@ -440,6 +635,15 @@ Jahren („August 2019“). <strong>See all</strong> (Alle ansehen) listet sie a
 um alle Jahre nacheinander abzuspielen. Ohne Verbindung, oder mit einem Server, der zu alt ist, um
 Erinnerungen zu schicken, zeigt die App stattdessen die synchronisierten Fotos von diesem Tag in früheren
 Jahren, und ein Tippen öffnet sie in der Ansicht.</p>
+<p><span class="since_Hom5" data-since="1.9.0" data-released="false">Noch nicht erschienen (kommt nach 1.8.0)</span> <strong>Show memories above the timeline</strong> (Erinnerungen über der
+Zeitleiste anzeigen) in der Karte <strong>Server preferences</strong> (Server-Einstellungen) der
+Einstellungen schaltet diese Reihe aus oder wieder ein. Es ist dieselbe Einstellung
+wie <strong>Erinnerungen über der Zeitleiste anzeigen</strong> im Web: Schaltest du sie an einer
+Stelle aus, ist sie an beiden aus. Die Reihe erscheint erst, wenn die App die
+Einstellungen deines Kontos vom Server hat, damit sie nie auftaucht und wieder
+verschwindet. Erreicht die App den Server nicht, zeigt sie die Reihe wie bisher,
+mit den Erinnerungen, die sie auf dem Telefon hat. Ist die Reihe aus, öffnet die Erinnerung per Benachrichtigung
+weiterhin die Liste der Erinnerungen. Zum Umschalten braucht es eine Verbindung.</p>
 <p>Ein Tippen auf eine Karte spielt die Erinnerung im Vollbild ab, wie eine Story. Jedes Foto bleibt
 so lange wie das Diashow-Intervall deines Kontos (5 Sekunden, wenn du es im Web nicht geändert hast),
 und der Balken oben zeigt, wie weit es ist. Videos laufen stumm bis zum Ende; eines, das nicht abspielt,
@@ -454,6 +658,82 @@ dieses Jahr gekostet hätte, und einen Knopf, der LibrePhotos auf GitHub öffnet
 Solange der Server es erlaubt (die Website-Einstellung <strong>Show Rewind around
 Christmas</strong>), öffnet die App ein Jahr mit mindestens 10 Fotos einmal von selbst, wenn du auf dem Tab Photos bist und
 nichts darüber geöffnet ist. Ihn während der Saison in der App oder im Web zu öffnen, zählt auf beiden als gesehen. Der Rückblick braucht eine Verbindung.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="duplicates-and-stacks">Duplikate und Stapel<a href="#duplicates-and-stacks" class="hash-link" aria-label="Direkter Link zur Duplikate und Stapel" title="Direkter Link zur Duplikate und Stapel" translate="no">​</a></h2>
+<p><span class="since_Hom5" data-since="1.9.0" data-released="false">Noch nicht erschienen (kommt nach 1.8.0)</span> <strong>Collections</strong> hat eine Liste <strong>Organizing</strong>
+(Organisieren) mit <strong>Duplicates</strong> (Duplikate) und <strong>Stacks</strong> (Stapel), wie im
+Web (siehe <a class="" href="/de/docs/user-guide/duplicate-detection">Duplikaterkennung</a> und
+<a class="" href="/de/docs/user-guide/stacks-and-file-variants">Stapel und Dateivarianten</a>). Beides braucht
+eine Verbindung.</p>
+<p><strong>Duplicates</strong> zeigt jeweils eine Gruppe von Duplikaten als Karte: ihre Fotos
+nebeneinander mit Auflösung, Dateigröße, Datum, Kamera und Pfad. Tippe auf das
+Foto, das du behalten willst (die App wählt vorher das zuvor behaltene, den
+Vorschlag des Servers oder das größte), dann auf <strong>Keep selected, trash the
+rest</strong> (Auswahl behalten, Rest in den Papierkorb), <strong>Not duplicates</strong> (keine
+Duplikate) oder <strong>Skip</strong> (Überspringen). Wische, um zwischen den Gruppen zu
+wechseln. Nachdem du ein Foto behalten hast, holt <strong>Undo</strong> (Rückgängig) die
+anderen aus dem Papierkorb zurück. Die Reiter <strong>Resolved</strong> (Erledigt) und <strong>Not
+duplicates</strong> zeigen die Gruppen, die du schon geprüft hast; eine erledigte
+Gruppe lässt sich rückgängig machen oder mit einem anderen Foto neu erledigen.
+<strong>Find duplicates</strong> (Duplikate suchen) im <strong>⋯</strong>-Menü startet die Suche nach
+Duplikaten auf dem Server.</p>
+<p><strong>Stacks</strong> listet deine Serienaufnahmen, Belichtungsreihen und selbst
+angelegten Stapel. Öffne einen, um seine Fotos zu sehen; tippe auf ein Foto, um
+es zu öffnen, es zum Titelbild des Stapels zu machen oder es aus dem Stapel zu
+nehmen. Ein Stapel mit nur noch einem Foto verschwindet. <strong>Unstack</strong> (Stapel
+auflösen) im <strong>⋯</strong>-Menü entfernt den Stapel und behält seine Fotos; <strong>Find
+stacks</strong> (Stapel suchen) sucht nach Serienaufnahmen.</p>
+<p>Die Infos eines Fotos zeigen seine Stapel mit ihren anderen Fotos: Tippe auf
+eines, um es zu öffnen, auf <strong>Open stack</strong> (Stapel öffnen), um den ganzen
+Stapel zu sehen, und bei deinen eigenen Fotos auf <strong>Make cover</strong> (Zum Titelbild
+machen) und <strong>Remove from stack</strong> (Aus dem Stapel nehmen). Wähle in einem
+beliebigen Fotoraster (Zeitleiste, Ansichten in Collections, Alben, Personen,
+Ordner und Suchergebnisse) Fotos aus und nutze unter <strong>More</strong> die Punkte
+<strong>Create stack</strong> (Stapel anlegen), <strong>Merge stacks</strong> (führt die selbst
+angelegten Stapel der Fotos zusammen) und <strong>Break apart stacks</strong> (nimmt die
+Fotos aus ihren selbst angelegten Stapeln). Wie die anderen Änderungen auf dem
+Server gibt es sie nicht im Papierkorb und nicht, wenn keines der ausgewählten
+Fotos dir gehört. Die Auswahl endet, sobald die Änderung startet, und eine
+Meldung sagt, wie sie ausging. Auflösen geht mit bis zu 100 ausgewählten Fotos
+auf einmal. Fotos, die nur auf diesem Handy und noch nicht gesichert sind, und
+Fotos anderer Leute bleiben außen vor, und die App sagt, wie viele. Bevor du ein Foto einer
+Duplikat-Gruppe behältst, prüft die App die Gruppe noch einmal; hat sie sich
+geändert, seit du sie gesehen hast, kommt nichts in den Papierkorb, und die
+Karte zeigt die Gruppe, wie sie jetzt ist.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="sharing">Teilen<a href="#sharing" class="hash-link" aria-label="Direkter Link zur Teilen" title="Direkter Link zur Teilen" translate="no">​</a></h2>
+<p><span class="since_Hom5" data-since="1.9.0" data-released="false">Noch nicht erschienen (kommt nach 1.8.0)</span> <strong>Share album</strong> (Album teilen) im <strong>⋯</strong>-Menü eines
+deiner Alben öffnet seine Freigabe. <strong>Public link</strong> (öffentlicher Link) schaltet
+den Link des Albums ein oder aus (das Ausschalten fragt vorher nach, und der
+alte Link funktioniert nie wieder); solange er an ist, geben <strong>Copy link</strong> und
+<strong>Share link</strong> ihn weiter, letzteres über das Teilen-Menü des Handys, und
+<strong>Custom link</strong> legt das Ende der Adresse fest, etwa <code>summer-2026</code>. Unter
+<strong>People</strong> teilt <strong>Add people</strong> das Album mit einem anderen Benutzer des
+Servers, der es dann ansehen kann; tippe auf ein Mitglied, um es auf <strong>Can add
+photos</strong> (darf Fotos hinzufügen) oder zurück auf <strong>Can view</strong> (darf ansehen) zu
+stellen oder es zu entfernen. Wer <strong>Can add photos</strong> verliert, dessen
+hinzugefügte Fotos verlassen das Album, deshalb fragt die App vorher nach.
+<strong>What members see</strong> legt fest, welche Angaben der Fotos Mitglieder sehen dürfen
+und ob sie kommentieren und liken können.</p>
+<p>Der Bildschirm <strong>Sharing</strong> (unter <strong>More</strong> im Tab Collections) zeigt, was du geteilt hast
+und was andere mit dir geteilt haben. Unter <strong>Shared by me</strong> wählst du mit
+langem Drücken auf ein Foto Fotos aus, dann <strong>More › Stop sharing</strong> (nicht mehr
+teilen): Bei einer Person fragt die App zur Bestätigung, bei mehreren, mit wem,
+oder mit allen. <strong>Share</strong> in der Auswahlleiste jedes Rasters bietet außerdem
+<strong>Stop sharing with…</strong>.</p>
+<p><strong>Public links</strong> listet deine Alben mit öffentlichem Link (tippe auf eines, um
+seine Freigabe zu ändern) und deine Foto-Links. Jeden Foto-Link kannst du
+kopieren, teilen, mit einem Ablaufdatum versehen (in 7, 30 oder 90 Tagen oder
+nie), durch einen neuen Link ersetzen oder widerrufen. Einen Link für ein
+einzelnes eigenes Foto erstellst du, indem du es öffnest und <strong>More › Photo link</strong>
+wählst. Ein abgelaufener Link sagt das unter seiner Adresse.</p>
+<p><strong>Library sharing</strong> teilt deine ganze Bibliothek schreibgeschützt mit einem
+anderen Benutzer: <strong>Share my library</strong>, dann wählst du, was er sieht (Ort, Namen
+von Personen, Kamerainformationen, Beschriftungen, Originaldateien). Tippe auf
+eine Person, um das zu ändern oder <strong>Stop sharing</strong> zu wählen. Darunter stehen
+die Bibliotheken, die andere mit dir teilen: Tippe auf eine, um sie
+anzusehen, oder auf das Verlassen-Symbol, um sie zu verlassen.</p>
+<p>Unter <strong>Shared with me</strong> kommen vor den Alben und Fotos die Personen, Orte und
+Dinge der Fotos, die andere mit dir geteilt haben; tippe auf eines, um seine
+Fotos zu sehen. Alles rund ums Teilen braucht eine Verbindung.</p>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="memories-reminder">Erinnerung an Erinnerungen<a href="#memories-reminder" class="hash-link" aria-label="Direkter Link zur Erinnerung an Erinnerungen" title="Direkter Link zur Erinnerung an Erinnerungen" translate="no">​</a></h2>
 <p>Die App kann dich an deine <strong>Erinnerungen</strong> erinnern: Fotos von diesem Tag in
 früheren Jahren. Schalte <strong>Memories reminder</strong> (Erinnerungs-Hinweis) in den Einstellungen ein und wähle eine Uhrzeit: An
@@ -475,6 +755,13 @@ Erweiterung zum Teilen noch fertiggestellt.</p>
 Schalter <strong>Backup</strong> gilt nur für die Kamerarolle. Sie warten trotzdem auf WLAN oder
 das Ladegerät, wenn <strong>Wi-Fi only</strong> oder <strong>Charging only</strong> an ist. Dieselbe
 Datei noch einmal zu teilen, nachdem sie hochgeladen wurde, prüft sie noch einmal: Eine geänderte Datei wird
-hochgeladen, und eine unveränderte wird als schon auf dem Server angezeigt.</p></div><footer class="theme-doc-footer docusaurus-mt-lg"><div class="row margin-top--sm theme-doc-footer-edit-meta-row"><div class="col noPrint_WFHX"><a href="https://github.com/LibrePhotos/librephotos/tree/dev/apps/docs/i18n/de/docusaurus-plugin-content-docs/current/user-guide/mobile/librephotos-mobile.md" target="_blank" rel="noopener noreferrer" class="theme-edit-this-page"><svg fill="currentColor" height="20" width="20" viewBox="0 0 40 40" class="iconEdit_Z9Sw" aria-hidden="true"><g><path d="m34.5 11.7l-3 3.1-6.3-6.3 3.1-3q0.5-0.5 1.2-0.5t1.1 0.5l3.9 3.9q0.5 0.4 0.5 1.1t-0.5 1.2z m-29.5 17.1l18.4-18.5 6.3 6.3-18.4 18.4h-6.3v-6.2z"></path></g></svg>Diese Seite bearbeiten</a></div><div class="col lastUpdated_JAkA"></div></div></footer></article><nav class="docusaurus-mt-lg pagination-nav" aria-label="Dokumentation Seiten"><a class="pagination-nav__link pagination-nav__link--prev" href="/de/docs/user-guide/mobile/"><div class="pagination-nav__sublabel">Zurück</div><div class="pagination-nav__label">Handy-Apps</div></a><a class="pagination-nav__link pagination-nav__link--next" href="/de/docs/user-guide/desktop/"><div class="pagination-nav__sublabel">Weiter</div><div class="pagination-nav__label">Desktop-App</div></a></nav></div></div><div class="col col--3"><div class="tableOfContents_bqdL thin-scrollbar theme-doc-toc-desktop"><ul class="table-of-contents table-of-contents__left-border"><li><a href="#trying-the-app" class="table-of-contents__link toc-highlight">Die App ausprobieren</a></li><li><a href="#first-login" class="table-of-contents__link toc-highlight">Erste Anmeldung</a></li><li><a href="#offline-mode" class="table-of-contents__link toc-highlight">Offline-Modus</a></li><li><a href="#viewer-extras" class="table-of-contents__link toc-highlight">In der Fotoansicht</a></li><li><a href="#search" class="table-of-contents__link toc-highlight">Suche</a></li><li><a href="#selecting-and-views" class="table-of-contents__link toc-highlight">Fotos auswählen und Ansichten der Mediathek</a></li><li><a href="#backup-setup" class="table-of-contents__link toc-highlight">Sicherung einrichten</a></li><li><a href="#sync-status-and-repair" class="table-of-contents__link toc-highlight">Synchronisierungsstatus und Reparatur</a></li><li><a href="#albums-events-and-tags" class="table-of-contents__link toc-highlight">Alben, Ereignisse und Tags</a></li><li><a href="#memories-and-rewind" class="table-of-contents__link toc-highlight">Erinnerungen und Rückblick</a></li><li><a href="#memories-reminder" class="table-of-contents__link toc-highlight">Erinnerung an Erinnerungen</a></li><li><a href="#share-target" class="table-of-contents__link toc-highlight">Teilen-Ziel</a></li></ul></div></div></div></div></main></div></div></div><footer class="theme-layout-footer footer"><div class="container container-fluid"><div class="row footer__links"><div class="theme-layout-footer-column col footer__col"><div class="footer__title">Anleitung</div><ul class="footer__items clean-list"><li class="footer__item"><a class="footer__link-item" href="/de/download">Welches Programm brauche ich?</a></li><li class="footer__item"><a class="footer__link-item" href="/de/docs/intro">Anleitung</a></li><li class="footer__item"><a href="https://docs.librephotos.com/docs/development/dev-install" target="_self" rel="noopener noreferrer" class="footer__link-item">Entwicklung (Englisch)<svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_nPIU"><use href="#theme-svg-external-link"></use></svg></a></li></ul></div><div class="theme-layout-footer-column col footer__col"><div class="footer__title">Gemeinschaft</div><ul class="footer__items clean-list"><li class="footer__item"><a href="https://discord.com/invite/xwRvtSDGWb" target="_blank" rel="noopener noreferrer" class="footer__link-item">Discord<svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_nPIU"><use href="#theme-svg-external-link"></use></svg></a></li><li class="footer__item"><a href="https://github.com/sponsors/derneuere" target="_blank" rel="noopener noreferrer" class="footer__link-item">Auf GitHub unterstützen<svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_nPIU"><use href="#theme-svg-external-link"></use></svg></a></li><li class="footer__item"><a href="https://www.paypal.com/donate/?hosted_button_id=5JWVM2UR4LM96" target="_blank" rel="noopener noreferrer" class="footer__link-item">Mit PayPal spenden<svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_nPIU"><use href="#theme-svg-external-link"></use></svg></a></li><li class="footer__item"><a href="https://www.youtube.com/channel/UCZJ2pk2BPKxwbuCV9LWDR0w" target="_blank" rel="noopener noreferrer" class="footer__link-item">Videos zur Entwicklung<svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_nPIU"><use href="#theme-svg-external-link"></use></svg></a></li></ul></div><div class="theme-layout-footer-column col footer__col"><div class="footer__title">Mehr</div><ul class="footer__items clean-list"><li class="footer__item"><a class="footer__link-item" href="/de/blog">Blog</a></li><li class="footer__item"><a class="footer__link-item" href="/de/use-cases">Für wen</a></li><li class="footer__item"><a class="footer__link-item" href="/de/roadmap">Fahrplan</a></li><li class="footer__item"><a class="footer__link-item" href="/de/viewer">LibrePhotos Viewer</a></li><li class="footer__item"><a href="https://demo.librephotos.app/" target="_blank" rel="noopener noreferrer" class="footer__link-item">Demo<svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_nPIU"><use href="#theme-svg-external-link"></use></svg></a></li></ul></div><div class="theme-layout-footer-column col footer__col"><div class="footer__title">Rechtliches</div><ul class="footer__items clean-list"><li class="footer__item"><a class="footer__link-item" href="/de/impressum">Impressum</a></li><li class="footer__item"><a class="footer__link-item" href="/de/datenschutz">Datenschutz</a></li></ul></div></div><div class="footer__bottom text--center"><div class="footer__copyright">Copyright © 2026 LibrePhotos. Built with Docusaurus.</div></div></div></footer></div>
+hochgeladen, und eine unveränderte wird als schon auf dem Server angezeigt.</p>
+<p><span class="since_Hom5" data-since="1.9.0" data-released="false">Noch nicht erschienen (kommt nach 1.8.0)</span> <strong>Add to album</strong> (Zu Album hinzufügen) im Teilen-Bildschirm wählt eines deiner
+Alben oder benennt ein neues, wie das Ablegen von Dateien auf einem Album im Web. Die Fotos kommen hinein,
+sobald jeder Upload des Teilens fertig ist, auch die, die schon auf dem Server waren. Ein neues Album wird
+dann angelegt, mit den Fotos darin, und keines, wenn kein Upload gelang. Ein Foto, dessen Upload endgültig
+fehlschlug oder das erneut versucht wird, nachdem die anderen ins Album kamen, bleibt nur in deiner
+Bibliothek. Lösche die Auswahl mit dem Kreuz, um nur in die Bibliothek hochzuladen. Offline angelegte
+Alben, die der Server noch nicht kennt, werden nicht angeboten.</p></div><footer class="theme-doc-footer docusaurus-mt-lg"><div class="row margin-top--sm theme-doc-footer-edit-meta-row"><div class="col noPrint_WFHX"><a href="https://github.com/LibrePhotos/librephotos/tree/dev/apps/docs/i18n/de/docusaurus-plugin-content-docs/current/user-guide/mobile/librephotos-mobile.md" target="_blank" rel="noopener noreferrer" class="theme-edit-this-page"><svg fill="currentColor" height="20" width="20" viewBox="0 0 40 40" class="iconEdit_Z9Sw" aria-hidden="true"><g><path d="m34.5 11.7l-3 3.1-6.3-6.3 3.1-3q0.5-0.5 1.2-0.5t1.1 0.5l3.9 3.9q0.5 0.4 0.5 1.1t-0.5 1.2z m-29.5 17.1l18.4-18.5 6.3 6.3-18.4 18.4h-6.3v-6.2z"></path></g></svg>Diese Seite bearbeiten</a></div><div class="col lastUpdated_JAkA"></div></div></footer></article><nav class="docusaurus-mt-lg pagination-nav" aria-label="Dokumentation Seiten"><a class="pagination-nav__link pagination-nav__link--prev" href="/de/docs/user-guide/mobile/"><div class="pagination-nav__sublabel">Zurück</div><div class="pagination-nav__label">Handy-Apps</div></a><a class="pagination-nav__link pagination-nav__link--next" href="/de/docs/user-guide/desktop/"><div class="pagination-nav__sublabel">Weiter</div><div class="pagination-nav__label">Desktop-App</div></a></nav></div></div><div class="col col--3"><div class="tableOfContents_bqdL thin-scrollbar theme-doc-toc-desktop"><ul class="table-of-contents table-of-contents__left-border"><li><a href="#trying-the-app" class="table-of-contents__link toc-highlight">Die App ausprobieren</a></li><li><a href="#first-login" class="table-of-contents__link toc-highlight">Erste Anmeldung</a></li><li><a href="#offline-mode" class="table-of-contents__link toc-highlight">Offline-Modus</a></li><li><a href="#viewer-extras" class="table-of-contents__link toc-highlight">In der Fotoansicht</a></li><li><a href="#search" class="table-of-contents__link toc-highlight">Suche</a></li><li><a href="#selecting-and-views" class="table-of-contents__link toc-highlight">Fotos auswählen und Ansichten der Mediathek</a></li><li><a href="#people-and-faces" class="table-of-contents__link toc-highlight">Personen und Gesichter</a></li><li><a href="#backup-setup" class="table-of-contents__link toc-highlight">Sicherung einrichten</a></li><li><a href="#account-and-library" class="table-of-contents__link toc-highlight">Konto und Bibliothek</a></li><li><a href="#sync-status-and-repair" class="table-of-contents__link toc-highlight">Synchronisierungsstatus und Reparatur</a></li><li><a href="#albums-events-and-tags" class="table-of-contents__link toc-highlight">Alben, Ereignisse und Tags</a><ul><li><a href="#collections" class="table-of-contents__link toc-highlight">Sammlungen</a></li><li><a href="#comments-and-likes" class="table-of-contents__link toc-highlight">Kommentare und Likes</a></li></ul></li><li><a href="#places-map-and-your-places" class="table-of-contents__link toc-highlight">Ortskarte und deine Orte</a></li><li><a href="#memories-and-rewind" class="table-of-contents__link toc-highlight">Erinnerungen und Rückblick</a></li><li><a href="#duplicates-and-stacks" class="table-of-contents__link toc-highlight">Duplikate und Stapel</a></li><li><a href="#sharing" class="table-of-contents__link toc-highlight">Teilen</a></li><li><a href="#memories-reminder" class="table-of-contents__link toc-highlight">Erinnerung an Erinnerungen</a></li><li><a href="#share-target" class="table-of-contents__link toc-highlight">Teilen-Ziel</a></li></ul></div></div></div></div></main></div></div></div><footer class="theme-layout-footer footer"><div class="container container-fluid"><div class="row footer__links"><div class="theme-layout-footer-column col footer__col"><div class="footer__title">Anleitung</div><ul class="footer__items clean-list"><li class="footer__item"><a class="footer__link-item" href="/de/download">Welches Programm brauche ich?</a></li><li class="footer__item"><a class="footer__link-item" href="/de/docs/intro">Anleitung</a></li><li class="footer__item"><a href="https://docs.librephotos.com/docs/development/dev-install" target="_self" rel="noopener noreferrer" class="footer__link-item">Entwicklung (Englisch)<svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_nPIU"><use href="#theme-svg-external-link"></use></svg></a></li></ul></div><div class="theme-layout-footer-column col footer__col"><div class="footer__title">Gemeinschaft</div><ul class="footer__items clean-list"><li class="footer__item"><a href="https://discord.com/invite/xwRvtSDGWb" target="_blank" rel="noopener noreferrer" class="footer__link-item">Discord<svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_nPIU"><use href="#theme-svg-external-link"></use></svg></a></li><li class="footer__item"><a href="https://github.com/sponsors/derneuere" target="_blank" rel="noopener noreferrer" class="footer__link-item">Auf GitHub unterstützen<svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_nPIU"><use href="#theme-svg-external-link"></use></svg></a></li><li class="footer__item"><a href="https://www.paypal.com/donate/?hosted_button_id=5JWVM2UR4LM96" target="_blank" rel="noopener noreferrer" class="footer__link-item">Mit PayPal spenden<svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_nPIU"><use href="#theme-svg-external-link"></use></svg></a></li><li class="footer__item"><a href="https://www.youtube.com/channel/UCZJ2pk2BPKxwbuCV9LWDR0w" target="_blank" rel="noopener noreferrer" class="footer__link-item">Videos zur Entwicklung<svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_nPIU"><use href="#theme-svg-external-link"></use></svg></a></li></ul></div><div class="theme-layout-footer-column col footer__col"><div class="footer__title">Mehr</div><ul class="footer__items clean-list"><li class="footer__item"><a class="footer__link-item" href="/de/blog">Blog</a></li><li class="footer__item"><a class="footer__link-item" href="/de/use-cases">Für wen</a></li><li class="footer__item"><a class="footer__link-item" href="/de/roadmap">Fahrplan</a></li><li class="footer__item"><a class="footer__link-item" href="/de/viewer">LibrePhotos Viewer</a></li><li class="footer__item"><a href="https://demo.librephotos.app/" target="_blank" rel="noopener noreferrer" class="footer__link-item">Demo<svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_nPIU"><use href="#theme-svg-external-link"></use></svg></a></li></ul></div><div class="theme-layout-footer-column col footer__col"><div class="footer__title">Rechtliches</div><ul class="footer__items clean-list"><li class="footer__item"><a class="footer__link-item" href="/de/impressum">Impressum</a></li><li class="footer__item"><a class="footer__link-item" href="/de/datenschutz">Datenschutz</a></li></ul></div></div><div class="footer__bottom text--center"><div class="footer__copyright">Copyright © 2026 LibrePhotos. Built with Docusaurus.</div></div></div></footer></div>
 </body>
 </html>
